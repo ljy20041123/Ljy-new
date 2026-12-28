@@ -25,7 +25,7 @@ self.addEventListener('fetch', event => {
   if (req.mode === 'navigate' && [root.pathname, new URL(home).pathname].includes(url.pathname)) {
     const cache = caches.open(version);
     const saved = cache.then(c => c.match(home));
-    const fresh = fetch(req).then(async res => {
+    const fresh = fetch(req, {cache:'no-cache'}).then(async res => {
       if (res.ok && res.headers.get('content-type')?.includes('text/html')) {
         const c = await cache;
         await c.put(home, res.clone()).catch(() => {});
